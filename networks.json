@@ -43,6 +43,10 @@
     "RewardsManager": {
       "address": "0x971B9d3d0Ae3ECa029CAB5eA1fB0F72c85e6a525",
       "startBlock": 397492865
+    },
+    "DisputeManager": {
+      "address": "0x2FE023a575449AcB698648eD21276293Fa176f96",
+      "startBlock": 397492865
     }
   },
   "arbitrum-sepolia": {
@@ -88,6 +92,10 @@
     },
     "RewardsManager": {
       "address": "0x1F49caE7669086c8ba53CC35d1E9f80176d67E79",
+      "startBlock": 201859812
+    },
+    "DisputeManager": {
+      "address": "0x96e1b86b2739e8A3d59F40F2532caDF9cE8Da088",
       "startBlock": 201859812
     }
   }

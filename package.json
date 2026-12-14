@@ -4,6 +4,7 @@
   "scripts": {
     "codegen": "graph codegen",
     "build": "graph build",
+    "auth": "graph auth 53ed14ef4ff942d73518de7020d01e77",
     "deploy": "graph deploy --node https://api.studio.thegraph.com/deploy/ network-monitoring-subgraph",
     "create-local": "graph create --node http://localhost:8020/ network-monitoring-subgraph",
     "remove-local": "graph remove --node http://localhost:8020/ network-monitoring-subgraph",
