@@ -130,3 +130,43 @@ type Indexer @entity {
   soloSignalledTokens: BigInt!
   soloDeployments: [Deployment!]! @derivedFrom(field: "soloIndexer")
 }
+
+"""
+A dispute in the Horizon DisputeManager, kept current until it is resolved. The arbitrator
+resolves it; after `cancellableAt` the fisherman may also cancel it, so that is the deadline
+arbitrators work against. Disputes are never deleted: query `status: Pending` for open ones.
+"""
+type Dispute @entity {
+  "bytes32 dispute id"
+  id: Bytes!
+  type: DisputeType!
+  status: DisputeStatus!
+  indexer: Bytes!
+  fisherman: Bytes!
+  "GRT the fisherman deposited"
+  deposit: BigInt!
+  "The dispute raised over the same attestation, for conflicting query disputes"
+  linkedDispute: Bytes
+  createdAt: BigInt!
+  createdAtBlock: BigInt!
+  createdTransaction: Bytes!
+  "When the fisherman may cancel it: creation plus the dispute period at the time"
+  cancellableAt: BigInt!
+  "When it left Pending, if it has"
+  closedAt: BigInt
+}
+
+enum DisputeType {
+  Query
+  Indexing
+  IndexingFee
+}
+
+"Names follow the contract's IDisputeManager.DisputeStatus."
+enum DisputeStatus {
+  Pending
+  Accepted
+  Rejected
+  Drawn
+  Cancelled
+}
